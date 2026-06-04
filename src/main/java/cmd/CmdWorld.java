@@ -47,9 +47,11 @@ public class CmdWorld {
 			session.send(getBlocks(loc1, loc2));
 
 //			// world.getBlockWithData untested
-//		} else if (c.equals("world.getBlockWithData")) {
-//			Location loc = parseRelativeBlockLocation(args[0], args[1], args[2]);
-//			send(world.getBlockTypeIdAt(loc) + "," + world.getBlockAt(loc).getData());	
+		} else if (command.equals("getBlockWithData")) {
+			Location loc = session.parseRelativeBlockLocation(args[0], args[1], args[2]);
+			Block b = world.getBlockAt(loc);
+
+			session.send(b.getType().name() + "," + b.getBlockData().getAsString());
 
 			// world.setBlock
 		} else if (command.equals("setBlock")) {
